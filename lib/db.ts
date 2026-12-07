@@ -8,7 +8,14 @@ import { PrismaClient } from "@/lib/generated/prisma/client";
 
 function createPrismaClient() {
   // Pooled Neon connection for app traffic, through node-postgres.
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  // Neon's URL says sslmode=require, which pg already treats as verify-full but
+  // warns about, as pg 9 will weaken it. Asking for verify-full keeps the full
+  // certificate check. Done here because `neon env pull` rewrites .env.local.
+  const connectionString = process.env.DATABASE_URL?.replace(
+    /([?&]sslmode=)require(?=&|$)/,
+    "$1verify-full",
+  );
+  const pool = new Pool({ connectionString });
   // On Vercel Fluid compute, closes idle connections before an instance suspends.
   attachDatabasePool(pool);
   return new PrismaClient({ adapter: new PrismaPg(pool) });
