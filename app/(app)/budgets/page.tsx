@@ -159,7 +159,7 @@ function Summary({ month, budgets }: { month: MonthKey; budgets: BudgetItem[] })
     {
       label: left < 0 ? "Over budget" : "Left to spend",
       value: formatPeso(Math.abs(left)),
-      className: left < 0 ? "text-destructive" : "",
+      className: left < 0 ? "text-expense" : "",
       note: leftNote,
     },
   ];

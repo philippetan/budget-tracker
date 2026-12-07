@@ -18,13 +18,12 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-chart-income: var(--chart-income);
+  --color-chart-indigo: var(--chart-indigo);
   --color-chart-expense: var(--chart-expense);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -50,79 +49,69 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Colour scheme: each colour is defined once; other tokens point at it.
+ *   Primary teal  #0F766E  buttons, nav, links
+ *   Ink navy      #0F172A  headings, body text
+ *   Background    #F8FAFC  page canvas (cards stay white)
+ *   Income green  #15803D  money in, under budget (text, bars and icons)
+ *   Expense rose  #E11D48  overspending, negative amounts, errors
+ *   Soft rose     #F75670  expense bars in charts
+ *   Warning amber #F59E0B  near a budget limit
+ *   Chart indigo  #6366F1  spending-by-category bars
+ *   Slate gray    #475569  secondary text; dividers use a lighter slate
+ *
+ * Everyday spending is shown in the normal text colour; rose is saved for
+ * going over (a budget, a negative net or balance) so it means something.
+ * Green is one step darker than #16A34A, which is too light for text on
+ * white (3.3:1, under the 4.5:1 minimum). Amber is too light for text
+ * (2.2:1), so amber text uses --warning-text; use --warning for bars.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  /* Income vs expense series, checked for colour-blind separation and
-     contrast on light and dark surfaces. */
-  --chart-income: #2a78d6;
-  --chart-expense: #eb6834;
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --chart-income: #3987e5;
-  --chart-expense: #d95926;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --income: #15803d;
+  --expense: #e11d48;
+  --warning: #f59e0b;
+  --warning-text: #b45309;
+  /* Income-vs-expenses chart: green income bars beside soft-rose expense
+     bars. This pair passes the colour-blind check with the legend, fixed
+     bar order and 2px gap as backup (ΔE 7.1); the stronger #E11D48 or
+     #F43F5E beside green fails (ΔE 2.7 / 3.2), so don't swap them in. */
+  --chart-expense: #f75670;
+  /* Spending-by-category bars. */
+  --chart-indigo: #6366f1;
+
+  /* Active and hovered nav items: a light teal wash with teal text. */
+  --sidebar-accent: #f0fdfa;
+
+  --radius: 0.625rem;
+
+  /* Names shadcn/ui components expect, pointing at the colours above. */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--expense);
+  --ring: var(--primary);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
 }
 
 @layer base {

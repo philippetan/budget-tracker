@@ -117,12 +117,12 @@ function Summary({
 }) {
   const net = incomeCents - expenseCents;
   const stats = [
-    { label: "Income", value: formatPeso(incomeCents), className: "text-emerald-600 dark:text-emerald-400" },
-    { label: "Expenses", value: formatPeso(expenseCents), className: "text-destructive" },
+    { label: "Income", value: formatPeso(incomeCents), className: "text-income" },
+    { label: "Expenses", value: formatPeso(expenseCents), className: "" },
     {
       label: "Net",
       value: `${net > 0 ? "+" : ""}${formatPeso(net)}`,
-      className: net < 0 ? "text-destructive" : "",
+      className: net < 0 ? "text-expense" : "",
     },
   ];
 

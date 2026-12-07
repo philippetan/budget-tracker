@@ -215,11 +215,11 @@ function Hero({ month }: { month: string }) {
       {/* Soft background glow in the chart colours */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[36rem] max-w-5xl rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--chart-income)_18%,transparent),transparent)] blur-2xl"
+        className="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[36rem] max-w-5xl rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_14%,transparent),transparent)] blur-2xl"
       />
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
-          <Badge variant="secondary" className="gap-1.5">
+          <Badge variant="secondary" className="gap-1.5 bg-primary/10 text-primary">
             <PhilippinePesoIcon />
             Made for pesos
           </Badge>
@@ -355,7 +355,7 @@ function FinalCta() {
       <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-6 overflow-hidden rounded-2xl border bg-muted/40 px-6 py-14 text-center">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 -bottom-32 -z-10 mx-auto h-64 max-w-3xl rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--chart-expense)_16%,transparent),transparent)] blur-2xl"
+          className="pointer-events-none absolute inset-x-0 -bottom-32 -z-10 mx-auto h-64 max-w-3xl rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--chart-indigo)_14%,transparent),transparent)] blur-2xl"
         />
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           Start tracking your pesos today

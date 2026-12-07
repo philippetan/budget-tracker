@@ -30,7 +30,7 @@ export function SpendingRow({
         </div>
         <div className="h-2 rounded-full bg-muted" aria-hidden>
           <div
-            className="h-full rounded-full bg-chart-expense"
+            className="h-full rounded-full bg-chart-indigo"
             style={{ width: `${Math.max(share * 100, 1)}%` }}
           />
         </div>

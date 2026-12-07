@@ -339,7 +339,7 @@ export function TransactionFormDialog({
               {mode === "TRANSFER" && activeAccounts.length < 2 && !isEdit ? (
                 <p className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
                   You need at least two accounts to make a transfer.{" "}
-                  <Link href="/accounts" className="underline">
+                  <Link href="/accounts" className="font-medium text-primary underline underline-offset-4">
                     Add another account
                   </Link>
                   .

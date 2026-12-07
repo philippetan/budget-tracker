@@ -6,14 +6,17 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { CategoryActionsMenu } from "@/components/categories/category-actions-menu";
 import { CategoryFormDialog } from "@/components/categories/category-form-dialog";
 import { CategoryIcon } from "@/components/categories/category-icon";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { requireUserId } from "@/lib/auth/session";
 import { getCategories, type CategoryWithUsage } from "@/lib/data/categories";
 import type { TransactionType } from "@/lib/generated/prisma/enums";
+
+/** Square tiles: two per row on phones, then as many as fit. */
+const TILE_GRID =
+  "grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]";
 
 export default function CategoriesPage() {
   return (
@@ -80,7 +83,7 @@ function CategorySection({
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={TILE_GRID}>
         {active.map((category) => (
           <CategoryCard key={category.id} category={category} />
         ))}
@@ -89,9 +92,9 @@ function CategorySection({
           trigger={
             <button
               type="button"
-              className="flex min-h-18 items-center justify-center gap-2 rounded-xl border border-dashed text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-3 text-center text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <PlusIcon className="size-4" />
+              <PlusIcon className="size-5" />
               Add {type === "INCOME" ? "income" : "expense"} category
             </button>
           }
@@ -103,7 +106,7 @@ function CategorySection({
           <h2 className="text-sm font-medium text-muted-foreground">
             Archived
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={TILE_GRID}>
             {archived.map((category) => (
               <CategoryCard key={category.id} category={category} />
             ))}
@@ -118,24 +121,27 @@ function CategoryCard({ category }: { category: CategoryWithUsage }) {
   const used = category.transactionCount;
 
   return (
-    <Card className={category.archived ? "py-3 opacity-60" : "py-3"}>
-      <CardContent className="flex items-center gap-3 px-3">
-        <CategoryIcon icon={category.icon} color={category.color} />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center gap-2">
-            <span className="truncate font-medium">{category.name}</span>
-            {category.archived ? (
-              <Badge variant="secondary">Archived</Badge>
-            ) : null}
-          </div>
-          <span className="text-sm text-muted-foreground">
-            {used === 0
-              ? "No transactions yet"
-              : `${used} transaction${used === 1 ? "" : "s"}`}
-          </span>
-        </div>
+    <Card
+      className={`relative aspect-square items-center justify-center gap-3 p-3 text-center ${category.archived ? "opacity-60" : ""}`}
+    >
+      <CategoryIcon
+        icon={category.icon}
+        color={category.color}
+        className="size-12 [&_svg]:size-6"
+      />
+      <div className="flex w-full flex-col gap-0.5">
+        <span className="line-clamp-2 font-medium wrap-break-word">
+          {category.name}
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {used === 0
+            ? "No transactions yet"
+            : `${used} transaction${used === 1 ? "" : "s"}`}
+        </span>
+      </div>
+      <div className="absolute top-2 right-2">
         <CategoryActionsMenu category={category} />
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -144,9 +150,9 @@ function CategoriesSkeleton() {
   return (
     <div className="flex flex-col gap-6">
       <Skeleton className="h-9 w-56" />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={TILE_GRID}>
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-18 rounded-xl" />
+          <Skeleton key={i} className="aspect-square rounded-xl" />
         ))}
       </div>
     </div>
