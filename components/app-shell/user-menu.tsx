@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsUpDownIcon, LogOutIcon } from "lucide-react";
+import { ChevronsUpDownIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -55,7 +55,7 @@ function UserDetails({ name, email }: Pick<UserMenuProps, "name" | "email">) {
 
 export function UserMenu({ name, email, image }: UserMenuProps) {
   const router = useRouter();
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenu>
@@ -84,6 +84,15 @@ export function UserMenu({ name, email, image }: UserMenuProps) {
               <UserDetails name={name} email={email} />
             </div>
             <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() => {
+                if (isMobile) setOpenMobile(false);
+                router.push("/settings");
+              }}
+            >
+              <SettingsIcon />
+              Settings
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => router.push("/auth/sign-out")}>
               <LogOutIcon />
               Sign out
