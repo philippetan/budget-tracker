@@ -59,7 +59,7 @@ async function AccountsContent() {
         <CardContent className="flex flex-col gap-1">
           <span className="text-sm text-muted-foreground">Total balance</span>
           <span
-            className={`text-3xl font-semibold tabular-nums ${total < 0 ? "text-destructive" : ""}`}
+            className={`text-3xl font-semibold tabular-nums ${total < 0 ? "text-expense" : ""}`}
           >
             {formatPeso(total)}
           </span>
@@ -105,7 +105,7 @@ function AccountCard({ account }: { account: AccountWithBalance }) {
 
   return (
     <Card className={account.archived ? "opacity-60" : undefined}>
-      <CardContent className="flex items-start gap-3">
+      <CardContent className="flex-row items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
           <type.icon className="size-5" />
         </div>
@@ -118,7 +118,7 @@ function AccountCard({ account }: { account: AccountWithBalance }) {
           </div>
           <span className="text-sm text-muted-foreground">{type.label}</span>
           <span
-            className={`mt-2 text-xl font-semibold tabular-nums ${account.balanceCents < 0 ? "text-destructive" : ""}`}
+            className={`mt-2 text-xl font-semibold tabular-nums ${account.balanceCents < 0 ? "text-expense" : ""}`}
           >
             {formatPeso(account.balanceCents)}
           </span>

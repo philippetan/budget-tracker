@@ -13,7 +13,7 @@ import type { MonthCashFlow } from "@/lib/data/dashboard";
 import { formatPeso } from "@/lib/money";
 
 const chartConfig = {
-  income: { label: "Income", color: "var(--chart-income)" },
+  income: { label: "Income", color: "var(--income)" },
   expense: { label: "Expenses", color: "var(--chart-expense)" },
 } satisfies ChartConfig;
 
@@ -91,7 +91,7 @@ export function CashFlowChart({ data }: { data: MonthCashFlow[] }) {
                     {monthLabel(row.month, "long")}
                   </span>
                   <TooltipRow
-                    color="var(--chart-income)"
+                    color="var(--income)"
                     label="Income"
                     cents={row.incomeCents}
                   />

@@ -37,7 +37,7 @@ export function ActivityRow({
   const amountClass = isTransfer
     ? "text-muted-foreground"
     : item.type === "INCOME"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-income"
       : "";
 
   return (

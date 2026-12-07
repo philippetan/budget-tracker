@@ -13,14 +13,14 @@ export function budgetStatus(spentCents: number, amountCents: number): BudgetSta
 /** Text colour for the amount left/over. */
 export const BUDGET_TEXT_CLASS: Record<BudgetStatus, string> = {
   ok: "",
-  warn: "text-amber-600 dark:text-amber-400",
-  over: "text-destructive",
+  warn: "text-warning-text",
+  over: "text-expense",
 };
 
 const INDICATOR_CLASS: Record<BudgetStatus, string> = {
-  ok: "",
-  warn: "[&_[data-slot=progress-indicator]]:bg-amber-500",
-  over: "[&_[data-slot=progress-indicator]]:bg-destructive",
+  ok: "[&_[data-slot=progress-indicator]]:bg-income",
+  warn: "[&_[data-slot=progress-indicator]]:bg-warning",
+  over: "[&_[data-slot=progress-indicator]]:bg-expense",
 };
 
 /** How much of a budget is spent, as a bar that turns amber, then red. */

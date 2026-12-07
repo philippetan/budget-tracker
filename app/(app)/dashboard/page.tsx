@@ -174,7 +174,7 @@ function GetStarted({ setup }: { setup: SetupProgress }) {
                 className="flex h-full gap-3 rounded-lg border p-3 transition-colors hover:bg-muted"
               >
                 {step.done ? (
-                  <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-income" />
                 ) : (
                   <CircleIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 )}
@@ -211,26 +211,25 @@ function Stats({
       label: "Total balance",
       value: formatPeso(balanceCents),
       note: `Across ${accountCount} account${accountCount === 1 ? "" : "s"}`,
-      className: balanceCents < 0 ? "text-destructive" : "",
+      className: balanceCents < 0 ? "text-expense" : "",
       href: "/accounts",
     },
     {
       label: "Income this month",
       value: formatPeso(incomeCents),
-      className: "text-emerald-600 dark:text-emerald-400",
+      className: "text-income",
       href: "/transactions?type=INCOME",
     },
     {
       label: "Spent this month",
       value: formatPeso(expenseCents),
-      className: "text-destructive",
       href: "/transactions?type=EXPENSE",
     },
     {
       label: "Net this month",
       value: `${net > 0 ? "+" : ""}${formatPeso(net)}`,
       note: net >= 0 ? "Income minus spending" : "You spent more than you earned",
-      className: net < 0 ? "text-destructive" : "",
+      className: net < 0 ? "text-expense" : "",
       href: "/transactions",
     },
   ];
@@ -362,7 +361,7 @@ function BudgetsCard({ month, budgets }: { month: string; budgets: BudgetItem[] 
         {top.length === 0 ? (
           <EmptyNote>
             No budgets for this month.{" "}
-            <Link href="/budgets" className="underline underline-offset-4">
+            <Link href="/budgets" className="font-medium text-primary underline underline-offset-4">
               Set one
             </Link>{" "}
             to keep your spending in check.

@@ -60,12 +60,11 @@ export function DashboardPreview({ month }: { month: MonthKey }) {
     {
       label: "Income this month",
       value: formatPeso(peso(32000)),
-      className: "text-emerald-600 dark:text-emerald-400",
+      className: "text-income",
     },
     {
       label: "Spent this month",
       value: formatPeso(peso(18420.5)),
-      className: "text-destructive",
     },
   ];
 
@@ -210,7 +209,7 @@ export function TransactionsPreview() {
             <span
               className={`shrink-0 font-semibold tabular-nums ${
                 row.tone === "income"
-                  ? "text-emerald-600 dark:text-emerald-400"
+                  ? "text-income"
                   : row.tone === "muted"
                     ? "text-muted-foreground"
                     : ""
