@@ -49,7 +49,7 @@ export function focusFirstInvalidAuthFormControl(form: HTMLFormElement) {
 
 function AuthFormFieldError({ id }: { id?: string }) {
   const field = useFieldContext<unknown>()
-  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+  const isInvalid = isAuthFormFieldInvalid(field.state.meta)
 
   if (!isInvalid) return null
 
@@ -132,6 +132,13 @@ export async function submitAuthForm(
   serverErrorMessage = DEFAULT_AUTH_FORM_SERVER_ERROR
 ) {
   clearAuthFormServerError(form)
+  // Errors show once a field is blurred (see isAuthFormFieldInvalid), so a
+  // submit marks every field blurred to reveal errors in untouched fields.
+  for (const name of Object.keys(form.fieldInfo)) {
+    form.setFieldMeta(name as never, (meta) =>
+      meta ? { ...meta, isBlurred: true } : meta
+    )
+  }
   try {
     await form.handleSubmit()
     return form.state.isValid
@@ -317,14 +324,19 @@ export const {
   formContext
 })
 
+/**
+ * Show a field's errors only after the user leaves it (or submits), not while
+ * they're still typing their first attempt. Validators still run on every
+ * change, so once an error shows it clears as soon as the value is fixed.
+ */
 export function isAuthFormFieldInvalid({
-  isTouched,
+  isBlurred,
   isValid
 }: {
-  isTouched: boolean
+  isBlurred: boolean
   isValid: boolean
 }) {
-  return isTouched && !isValid
+  return isBlurred && !isValid
 }
 
 export function getAuthAdditionalFieldValidators(

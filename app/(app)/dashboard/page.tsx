@@ -429,7 +429,9 @@ function RecentCard({ items }: { items: ActivityItem[] }) {
 function EmptyNote({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex min-h-24 items-center justify-center rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-      {children}
+      {/* One span, so text and links flow as a sentence. As direct flex
+          items, the spaces between them would collapse ("Set oneto"). */}
+      <span>{children}</span>
     </p>
   );
 }
