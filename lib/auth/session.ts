@@ -8,10 +8,15 @@ import { auth } from "@/lib/auth/server";
  * Returns the signed-in user, or redirects to sign-in.
  * Use when a page needs more than the id (e.g. the name for a greeting).
  */
-export async function requireUser(): Promise<{ id: string; name: string }> {
+export async function requireUser(): Promise<{
+  id: string;
+  name: string;
+  email: string;
+}> {
   const { data: session } = await auth.getSession();
   if (!session?.user) redirect("/auth/sign-in");
-  return { id: session.user.id, name: session.user.name };
+  const { id, name, email } = session.user;
+  return { id, name, email };
 }
 
 /**

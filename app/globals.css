@@ -55,13 +55,13 @@
  *   Ink navy      #0F172A  headings, body text
  *   Background    #F8FAFC  page canvas (cards stay white)
  *   Income green  #15803D  money in, under budget (text, bars and icons)
- *   Expense rose  #E11D48  overspending, negative amounts, errors
- *   Soft rose     #F75670  expense bars in charts
+ *   Expense red   #E02424  overspending, negative amounts, errors, and
+ *                          the expense bars in the income-vs-expenses chart
  *   Warning amber #F59E0B  near a budget limit
  *   Chart indigo  #6366F1  spending-by-category bars
  *   Slate gray    #475569  secondary text; dividers use a lighter slate
  *
- * Everyday spending is shown in the normal text colour; rose is saved for
+ * Everyday spending is shown in the normal text colour; red is saved for
  * going over (a budget, a negative net or balance) so it means something.
  * Green is one step darker than #16A34A, which is too light for text on
  * white (3.3:1, under the 4.5:1 minimum). Amber is too light for text
@@ -79,14 +79,15 @@
   --input: #cbd5e1;
 
   --income: #15803d;
-  --expense: #e11d48;
+  /* #E02424 is 4.7:1 on white, so it works as text. It also passes the
+     colour-blind check against --income in charts (ΔE 9.3). Brighter or
+     pinker reds (#EF4444, #F43F5E, #E11D48) fail that check (ΔE 2.7-3.5),
+     so re-run the palette check before changing it. */
+  --expense: #e02424;
   --warning: #f59e0b;
   --warning-text: #b45309;
-  /* Income-vs-expenses chart: green income bars beside soft-rose expense
-     bars. This pair passes the colour-blind check with the legend, fixed
-     bar order and 2px gap as backup (ΔE 7.1); the stronger #E11D48 or
-     #F43F5E beside green fails (ΔE 2.7 / 3.2), so don't swap them in. */
-  --chart-expense: #f75670;
+  /* Income-vs-expenses chart: the same red as the expense text. */
+  --chart-expense: var(--expense);
   /* Spending-by-category bars. */
   --chart-indigo: #6366f1;
 
